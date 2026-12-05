@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 21:17:53 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/05 23:17:34 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	run_algo(t_list **stack_a, t_strategy strategy)
 	if (strategy == STRATEGY_SIMPLE)
 		algo_simple(stack_a);
 	else if (strategy == STRATEGY_MEDIUM)
-		return;
+		algo_medium(stack_a);
 	else if (strategy == STRATEGY_COMPLEX)
 		return;
 	else if (strategy == STRATEGY_ADAPTIVE)
@@ -70,15 +70,16 @@ int	main(int argc, char **argv)
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
+	print_stack(stack_a);
 	run_algo(&stack_a, strategy);
 	print_stack(stack_a);
 	ft_lstclear(&stack_a, free);
 	return (0);
 }
 // commande pour tester combien d operation fait l algo pour 500 nombre
-//
-//
-//
+
+
+
 // for i in $(seq 1 20); do
 //   ARG=($(python3 -c "import random; print(*random.sample(range(-1000, 1000), 500))"))
 //   ./push_swap --simple $ARG | wc -l

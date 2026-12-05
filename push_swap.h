@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pushswap.h                                         :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:54:40 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:14:55 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,5 +44,9 @@ void	rrr(t_list **a, t_list **b);
 int		parse_strategy(char *s, t_strategy *strategy);
 int		add_number(t_list **stack, char *s);
 int		has_duplicates(t_list *stack);
+void	assign_ranks(t_list *stack);
+int		size_range(int n);
+int		find_pos(t_list *stack, int rank);
+void	algo_medium(t_list **stack_a);
 
 #endif

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+         #
+#    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/05 22:28:14 by calbin           ###   ########.fr        #
+#    Updated: 2026/12/05 23:16:32 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,6 +14,7 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 NAME = push_swap
+HEADER = push_swap
 CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR)
 CC = cc
 SRCS =	main.c \
@@ -24,6 +25,7 @@ SRCS =	main.c \
 		rotate.c \
 		simple.c \
 		medium.c \
+		medium_utils.c \
 		complex.c \
 		ft_atol.c \
 		op_push_swap.c \
