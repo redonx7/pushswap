@@ -6,11 +6,11 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:03:28 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 00:21:11 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:55:34 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pushswap.h"
+#include "push_swap.h"
 
 static int  find_min_position(t_list *stack)
 {

@@ -6,11 +6,11 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:10:47 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/04 23:20:08 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:55:40 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pushswap.h"
+#include "push_swap.h"
 
 void    rotone(t_list **stack)
 {

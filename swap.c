@@ -6,13 +6,11 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:11:00 by calbin            #+#    #+#             */
-/*   Updated: 2026/12/05 00:08:47 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:55:26 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pushswap.h"
-#include "libft.h"
-#include <stdlib.h>
+#include "push_swap.h"
 
 void	swap_list(t_list **stack)
 {

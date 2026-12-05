@@ -6,11 +6,11 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:43:35 by calbin            #+#    #+#             */
-/*   Updated: 2026/12/04 23:58:46 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:56:25 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pushswap.h"
+#include "push_swap.h"
 
 float	compute_disorder(t_list *stack)
 {

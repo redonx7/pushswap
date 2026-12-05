@@ -6,90 +6,70 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 00:10:58 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:58:56 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include "pushswap.h"
+#include "push_swap.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <unistd.h>
-#include <limits.h>
+#include <stdio.h>
 
-void	print_stack(t_list *stack)
+static void	print_stack(t_list *stack)
 {
+	printf("[");
 	while (stack)
 	{
-		printf("%d, ", *(int *)stack->content);
+		printf("%d", *(int *)stack->content);
+		if (stack->next)
+			printf(", ");
 		stack = stack->next;
 	}
+	printf("]\n");
 }
 
-bool	is_valid_input(t_list *stack)
+static int	init_stack(int argc, char **argv, t_list **a, t_strategy *strat)
 {
-	t_list	*curr;
+	int	i;
 
-	while (stack)
+	i = 1 + parse_strategy(argv[1], strat);
+	while (i < argc)
 	{
-		curr = stack->next;
-		while (curr)
-		{
-			if (*(int *)stack->content == *(int *)curr->content)
-				return (false);
-			curr = curr->next;
-		}
-		stack = stack->next;
+		if (add_number(a, argv[i]))
+			return (1);
+		i++;
 	}
-	return (true);
+	return (has_duplicates(*a));
+}
+static void	run_algo(t_list **stack_a, t_strategy strategy)
+{
+	if (strategy == STRATEGY_SIMPLE)
+		algo_simple(stack_a);
+	if (strategy == STRATEGY_MEDIUM)
+	if (strategy == STRATEGY_COMPLEX)
+	if (strategy == STRATEGY_ADAPTIVE)
+	return ;
 }
 
 int	main(int argc, char **argv)
 {
 	t_strategy	strategy;
 	t_list		*stack_a;
-	t_list		*stack_b;
-	int			i;
 
+	if (argc == 1)
+		return (1);
 	strategy = STRATEGY_ADAPTIVE;
 	stack_a = NULL;
-	stack_b = NULL;
-	i = 1;
-	while (i < argc)
-	{
-		if (ft_strncmp(argv[i], "--simple", ft_strlen("--simple")) == 0)
-			strategy = STRATEGY_SIMPLE;
-		else if (ft_strncmp(argv[i], "--medium", ft_strlen("--medium")) == 0)
-			strategy = STRATEGY_MEDIUM;
-		else if (ft_strncmp(argv[i], "--complex", ft_strlen("--complex")) == 0)
-			strategy = STRATEGY_COMPLEX;
-		else
+		if (init_stack(argc, argv, &stack_a, &strategy))
 		{
-			long val = ft_atol(argv[i]);
-			if (val > INT_MAX || val < INT_MIN || (val == 0 && argv[i][0] != '0'))
-			{
-				ft_putstr_fd("Error\n", 2);
-				return (1);
-			}
-			int *curr = malloc(sizeof(int));
-            if (!curr)
-                return (1);
-			*curr = val;
-			ft_lstadd_back(&stack_a, ft_lstnew(curr));
+			ft_lstclear(&stack_a, free);
+			ft_putstr_fd("Error\n", 2);
+			return (1);
 		}
-		i++;
-	}
-
-	if (!is_valid_input(stack_a))
-	{
-		ft_putstr_fd("Error\n", 1);
-		return (1);
-	}
-	printf("strategy: %u\n", strategy);
-	printf("stack size: %d\n", ft_lstsize(stack_a));
-	printf("disorder: %f\n", compute_disorder(stack_a));
+	run_algo(&stack_a, strategy);
 	print_stack(stack_a);
+	ft_lstclear(&stack_a, free);
 	return (0);
 }
 

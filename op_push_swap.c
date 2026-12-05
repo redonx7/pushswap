@@ -6,11 +6,11 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:09:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/04 23:54:53 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:56:04 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "pushswap.h"
+#include "push_swap.h"
 
 
 void	pa(t_list **a, t_list **b)

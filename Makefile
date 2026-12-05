@@ -6,7 +6,7 @@
 #    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/05 00:07:48 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/05 19:53:06 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,10 +14,10 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 NAME = push_swap
-HEADER =
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR)
 CC = cc
 SRCS =	main.c \
+		parse.c \
 		disorder.c \
 		swap.c \
 		push.c \
@@ -30,8 +30,6 @@ SRCS =	main.c \
 		op_rotate.c \
 		op_reverse.c
 OBJS = $(SRCS:.c=.o)
-
-.PHONY: all clean fclean re
 
 all: $(NAME)
 
@@ -53,3 +51,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
