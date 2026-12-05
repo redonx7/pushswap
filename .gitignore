@@ -1,5 +1,8 @@
 *.o
 *.out
+*.a
+*.txt
+checker_*
 push_swap
 .gitignore
 main_rbennace.c

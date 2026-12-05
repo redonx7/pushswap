@@ -6,7 +6,7 @@
 /*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 16:57:20 by calbin            #+#    #+#             */
-/*   Updated: 2026/11/12 22:29:57 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/05 22:24:58 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 typedef struct s_list
 {
 	void			*content;
+	int				rank;
 	struct s_list	*next;
 }	t_list;
 

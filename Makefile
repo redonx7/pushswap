@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
+#    By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/05 19:53:06 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/05 22:28:14 by calbin           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,7 +28,8 @@ SRCS =	main.c \
 		ft_atol.c \
 		op_push_swap.c \
 		op_rotate.c \
-		op_reverse.c
+		op_reverse.c \
+		rank.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

@@ -6,7 +6,7 @@
 /*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:34 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 21:21:13 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/05 22:25:12 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	algo_medium(t_list **stack_a)
 {
-	t_list	stack_b;
+	// t_list	stack_b;
 
 	if (!stack_a || !*stack_a || !(*stack_a)->next)
 		return ;
