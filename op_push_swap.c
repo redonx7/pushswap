@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   op_push_swap.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:09:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 21:21:22 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/05 23:28:56 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 void	pa(t_list **a, t_list **b)
 {

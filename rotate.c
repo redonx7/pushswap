@@ -6,15 +6,15 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:10:47 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:55:40 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:27:13 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    rotone(t_list **stack)
+void	rotone(t_list **stack)
 {
-	t_list  *temp;
+	t_list	*temp;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;
@@ -24,10 +24,10 @@ void    rotone(t_list **stack)
 	ft_lstadd_back(stack, temp);
 }
 
-void    reverse_rotone(t_list **stack)
+void	reverse_rotone(t_list **stack)
 {
-	t_list  *prev;
-	t_list  *temp;
+	t_list	*prev;
+	t_list	*temp;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;

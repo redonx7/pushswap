@@ -6,13 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:03:28 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:55:34 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:26:24 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int  find_min_position(t_list *stack)
+static int	find_min_position(t_list *stack)
 {
 	int	min;
 	int	index_min;
@@ -34,7 +34,7 @@ static int  find_min_position(t_list *stack)
 	return (index_min);
 }
 
-static void move_min_to_top(t_list **stack)
+static void	move_min_to_top(t_list **stack)
 {
 	int	pos;
 	int	size_stack;

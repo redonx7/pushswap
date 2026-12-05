@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:53:38 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 21:20:07 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/05 23:29:06 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	add_number(t_list **stack, char *s)
 	return (0);
 }
 
-int		has_duplicates(t_list *stack)
+int	has_duplicates(t_list *stack)
 {
 	t_list	*curr;
 

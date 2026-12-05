@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:12:24 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:55:44 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:26:45 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_push(t_list **f_stack, t_list **s_stack)
 {
-	t_list *temp;
+	t_list	*temp;
 
 	if (!f_stack || !s_stack || !*s_stack)
 		return ;
@@ -23,5 +23,3 @@ void	ft_push(t_list **f_stack, t_list **s_stack)
 	temp->next = *f_stack;
 	*f_stack = temp;
 }
-
-
