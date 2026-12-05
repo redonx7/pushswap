@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 23:14:55 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:20:37 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,6 @@ void	assign_ranks(t_list *stack);
 int		size_range(int n);
 int		find_pos(t_list *stack, int rank);
 void	algo_medium(t_list **stack_a);
+void	algo_complex(t_list **stack);
 
 #endif
