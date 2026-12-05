@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:58:56 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:37:11 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,12 @@ int	main(int argc, char **argv)
 	ft_lstclear(&stack_a, free);
 	return (0);
 }
+// commande pour tester combien d operation fait l algo pour 500 nombre
+//
+//
+//
+// for i in $(seq 1 20); do
+//   ARG=($(python3 -c "import random; print(*random.sample(range(-1000, 1000), 500))"))
+//   ./push_swap --simple $ARG | wc -l
+// done
 
