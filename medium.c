@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:34 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 21:13:40 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:21:13 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,4 @@ void	algo_medium(t_list **stack_a)
 		return ;
 	if (compute_disorder(*stack_a))
 		return ;
-}"
+}

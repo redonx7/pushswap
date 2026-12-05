@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_push_swap.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:09:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:56:04 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:21:22 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	pb(t_list **a, t_list **b)
 	ft_push(b, a);
 	ft_putendl_fd("pb", 1);
 }
+
 void	sa(t_list **a)
 {
 	swap_list(a);

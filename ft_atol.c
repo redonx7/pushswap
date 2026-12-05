@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atol.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 21:14:21 by calbin            #+#    #+#             */
-/*   Updated: 2026/12/05 19:50:56 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:19:59 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,9 @@ long	ft_atol(const char *str)
 	while ('0' <= str[i] && str[i] <= '9')
 	{
 		result = result * 10 + (str[i] - '0');
-			if (result > INT_MAX + 1L)
-				return((INT_MAX + 2L) * sign);
-			i++;
+		if (result > INT_MAX)
+			return (INT_MAX + 1);
+		i++;
 	}
 	return (result * sign);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 20:37:11 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:17:53 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,17 @@ static int	init_stack(int argc, char **argv, t_list **a, t_strategy *strat)
 	}
 	return (has_duplicates(*a));
 }
+
 static void	run_algo(t_list **stack_a, t_strategy strategy)
 {
 	if (strategy == STRATEGY_SIMPLE)
 		algo_simple(stack_a);
-	if (strategy == STRATEGY_MEDIUM)
-	if (strategy == STRATEGY_COMPLEX)
-	if (strategy == STRATEGY_ADAPTIVE)
-	return ;
+	else if (strategy == STRATEGY_MEDIUM)
+		return;
+	else if (strategy == STRATEGY_COMPLEX)
+		return;
+	else if (strategy == STRATEGY_ADAPTIVE)
+		return;
 }
 
 int	main(int argc, char **argv)
@@ -61,12 +64,12 @@ int	main(int argc, char **argv)
 		return (1);
 	strategy = STRATEGY_ADAPTIVE;
 	stack_a = NULL;
-		if (init_stack(argc, argv, &stack_a, &strategy))
-		{
-			ft_lstclear(&stack_a, free);
-			ft_putstr_fd("Error\n", 2);
-			return (1);
-		}
+	if (init_stack(argc, argv, &stack_a, &strategy))
+	{
+		ft_lstclear(&stack_a, free);
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
 	run_algo(&stack_a, strategy);
 	print_stack(stack_a);
 	ft_lstclear(&stack_a, free);
