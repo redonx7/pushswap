@@ -3,29 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:53:38 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 23:29:06 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:38:16 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <limits.h>
 #include <stdlib.h>
-
-int	parse_strategy(char *s, t_strategy *strategy)
-{
-	if (!ft_strncmp(s, "--simple", 9))
-		*strategy = STRATEGY_SIMPLE;
-	else if (!ft_strncmp(s, "--medium", 9))
-		*strategy = STRATEGY_MEDIUM;
-	else if (!ft_strncmp(s, "--complex", 10))
-		*strategy = STRATEGY_COMPLEX;
-	else
-		return (0);
-	return (1);
-}
 
 static int	is_number(const char *s)
 {

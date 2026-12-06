@@ -3,30 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   op_reverse.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:53:23 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 19:56:00 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:57:38 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rra(t_list **a)
+void	rra(t_list **a, t_metrics *metrics)
 {
 	reverse_rotone(a);
-	ft_putendl_fd("rra", 1);
+	if (!metrics)
+		ft_putendl_fd("rra", 1);
+	else
+		metrics->rra++;
 }
 
-void	rrb(t_list **b)
+void	rrb(t_list **b, t_metrics *metrics)
 {
 	reverse_rotone(b);
-	ft_putendl_fd("rrb", 1);
+	if (!metrics)
+		ft_putendl_fd("rrb", 1);
+	else
+		metrics->rrb++;
 }
 
-void	rrr(t_list **a, t_list **b)
+void	rrr(t_list **a, t_list **b, t_metrics *metrics)
 {
 	reverse_rotone(a);
 	reverse_rotone(b);
-	ft_putendl_fd("rrr", 1);
+	if (!metrics)
+		ft_putendl_fd("rrr", 1);
+	else
+		metrics->rrr++;
 }

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:34 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 23:13:42 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:53:40 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	push_range(t_list **a, t_list **b, int range)
+static void	push_range(t_list **a, t_list **b, int range, t_metrics *metrics)
 {
 	int	pushed;
 	int	rank;
@@ -23,17 +23,17 @@ static void	push_range(t_list **a, t_list **b, int range)
 		rank = (*a)->rank;
 		if (rank <= pushed + range)
 		{
-			pb(a, b);
+			pb(a, b, metrics);
 			if (rank <= pushed)
-				rb(b);
+				rb(b, metrics);
 			pushed++;
 		}
 		else
-			ra(a);
+			ra(a, metrics);
 	}
 }
 
-static void	rotate_to_top(t_list **b, int pos)
+static void	rotate_to_top(t_list **b, int pos, t_metrics *metrics)
 {
 	int	size;
 
@@ -42,7 +42,7 @@ static void	rotate_to_top(t_list **b, int pos)
 	{
 		while (pos > 0)
 		{
-			rb(b);
+			rb(b, metrics);
 			pos--;
 		}
 	}
@@ -50,22 +50,22 @@ static void	rotate_to_top(t_list **b, int pos)
 	{
 		while (pos < size)
 		{
-			rrb(b);
+			rrb(b, metrics);
 			pos++;
 		}
 	}
 }
 
-static void	pull_back(t_list **a, t_list **b)
+static void	pull_back(t_list **a, t_list **b, t_metrics *metrics)
 {
 	while (*b)
 	{
-		rotate_to_top(b, find_pos(*b, ft_lstsize(*b) - 1));
-		pa(a, b);
+		rotate_to_top(b, find_pos(*b, ft_lstsize(*b) - 1), metrics);
+		pa(a, b, metrics);
 	}
 }
 
-void	algo_medium(t_list **stack_a)
+void	algo_medium(t_list **stack_a, t_metrics *metrics)
 {
 	t_list	*stack_b;
 
@@ -75,6 +75,6 @@ void	algo_medium(t_list **stack_a)
 		return ;
 	assign_ranks(*stack_a);
 	stack_b = NULL;
-	push_range(stack_a, &stack_b, size_range(ft_lstsize(*stack_a)));
-	pull_back(stack_a, &stack_b);
+	push_range(stack_a, &stack_b, size_range(ft_lstsize(*stack_a)), metrics);
+	pull_back(stack_a, &stack_b, metrics);
 }

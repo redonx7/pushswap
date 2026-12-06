@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 22:03:28 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/05 23:26:24 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/06 00:55:07 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static int	find_min_position(t_list *stack)
 	return (index_min);
 }
 
-static void	move_min_to_top(t_list **stack)
+static void	move_min_to_top(t_list **stack, t_metrics *metrics)
 {
 	int	pos;
 	int	size_stack;
@@ -45,7 +45,7 @@ static void	move_min_to_top(t_list **stack)
 	{
 		while (pos > 0)
 		{
-			ra(stack);
+			ra(stack, metrics);
 			pos--;
 		}
 	}
@@ -53,13 +53,13 @@ static void	move_min_to_top(t_list **stack)
 	{
 		while (pos < size_stack)
 		{
-			rra(stack);
+			rra(stack, metrics);
 			pos++;
 		}
 	}
 }
 
-void	algo_simple(t_list **stack)
+void	algo_simple(t_list **stack, t_metrics *metrics)
 {
 	t_list	*stack_b;
 
@@ -70,9 +70,9 @@ void	algo_simple(t_list **stack)
 	stack_b = NULL;
 	while (*stack)
 	{
-		move_min_to_top(stack);
-		pb(stack, &stack_b);
+		move_min_to_top(stack, metrics);
+		pb(stack, &stack_b, metrics);
 	}
 	while (stack_b)
-		pa(stack, &stack_b);
+		pa(stack, &stack_b, metrics);
 }
