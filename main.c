@@ -6,14 +6,12 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 19:23:07 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:24:49 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 
 static int	init_stack(int argc, char **argv, t_list **a, int i)
 {
@@ -74,20 +72,20 @@ static int	parse_flags(int argc, char **argv,
 	return (i);
 }
 
-static void	process(t_list *stack_a, t_strategy strategy, int is_bench)
+static void	process(t_list **stack_a, t_strategy strategy, int is_bench)
 {
 	double		disorder;
 	t_metrics	metrics;
 
-	disorder = compute_disorder(stack_a);
+	disorder = compute_disorder(*stack_a);
 	if (is_bench)
 	{
 		ft_bzero(&metrics, sizeof(metrics));
-		run_algo(&stack_a, strategy, &metrics, disorder);
+		run_algo(stack_a, strategy, &metrics, disorder);
 		print_bench(&metrics, strategy, disorder);
 	}
 	else
-		run_algo(&stack_a, strategy, NULL, disorder);
+		run_algo(stack_a, strategy, NULL, disorder);
 }
 
 int	main(int argc, char **argv)
@@ -109,7 +107,7 @@ int	main(int argc, char **argv)
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
-	process(stack_a, strategy, is_bench);
+	process(&stack_a, strategy, is_bench);
 	ft_lstclear(&stack_a, free);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_rotate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:53:49 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/06 00:58:24 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 20:26:20 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,27 +15,24 @@
 void	ra(t_list **a, t_metrics *metrics)
 {
 	rotone(a);
-	if (!metrics)
-		ft_putendl_fd("ra", 1);
-	else
+	if (metrics)
 		metrics->ra++;
+	ft_putendl_fd("ra", 1);
 }
 
 void	rb(t_list **b, t_metrics *metrics)
 {
 	rotone(b);
-	if (!metrics)
-		ft_putendl_fd("rb", 1);
-	else
+	if (metrics)
 		metrics->rb++;
+	ft_putendl_fd("rb", 1);
 }
 
 void	rr(t_list **a, t_list **b, t_metrics *metrics)
 {
 	rotone(a);
 	rotone(b);
-	if (!metrics)
-		ft_putendl_fd("rr", 1);
-	else
+	if (metrics)
 		metrics->rr++;
+	ft_putendl_fd("rr", 1);
 }
