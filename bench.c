@@ -3,24 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 18:13:41 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:39:10 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	*print_disorder(double disorder)
+static void	print_disorder(double disorder)
 {
 	int	pct;
+	int	div;
+	int	mod;
 
 	pct = (int)(disorder * 10000);
-	ft_printf("[bench] disorder: %d.%02d%%\n", pct / 100, pct % 100);
+	div = pct / 100;
+	mod = pct % 100;
+	if (mod < 10)
+		mod *= 10;
+	ft_printf("[bench] disorder: %d.%d%%\n", div, mod);
 }
 
-static void	*print_strategy(t_strategy s)
+static void	print_strategy(t_strategy s)
 {
 	ft_printf("[bench] strategy: ");
 	if (s == STRATEGY_ADAPTIVE)
@@ -41,7 +47,6 @@ void	print_bench(t_metrics *m, t_strategy s, double disorder)
 	print_strategy(s);
 	total = m->pa + m->pb + m->ra + m->rb + m->rr + m->rra + m->rrb + m->rrr
 			+ m->sa + m->sb + m->ss;
-	ft_printf("%d\n", "disrder");
 	ft_printf("[bench] total_ops: %d\n", total);
 	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		m->sa, m->sb, m->ss, m->pa, m->pb);

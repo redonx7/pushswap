@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 18:17:53 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:29:41 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,8 @@ static int	init_stack(int argc, char **argv, t_list **a, int i)
 	return (has_duplicates(*a));
 }
 
-static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics)
+static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics, double disorder)
 {
-	double	disorder;
-
 	if (strategy == STRATEGY_SIMPLE)
 		algo_simple(stack_a, metrics);
 	else if (strategy == STRATEGY_MEDIUM)
@@ -38,7 +36,6 @@ static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics)
 		algo_complex(stack_a, metrics);
 	else
 	{
-		disorder = compute_disorder(*stack_a);
 		if (disorder < 0.2)
 			algo_simple(stack_a, metrics);
 		else if (disorder < 0.5)
@@ -74,13 +71,28 @@ static int	parse_flags(int argc, char **argv, int *is_bench, t_strategy *strateg
 	return (i);
 }
 
+static void	process(t_list *stack_a, t_strategy strategy, int is_bench)
+{
+	double		disorder;
+	t_metrics	metrics;
+
+	disorder = compute_disorder(stack_a);
+	if (is_bench)
+	{
+		ft_bzero(&metrics, sizeof(metrics));
+		run_algo(&stack_a, strategy, &metrics, disorder);
+		print_bench(&metrics, strategy, disorder);
+	}
+	else
+		run_algo(&stack_a, strategy, NULL, disorder);
+}
+
 int	main(int argc, char **argv)
 {
 	t_strategy	strategy;
 	t_list		*stack_a;
 	int			is_bench;
 	int			i;
-	t_metrics	metrics;
 
 	if (argc == 1)
 		return (1);
@@ -94,14 +106,7 @@ int	main(int argc, char **argv)
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
-	if (is_bench)
-	{
-		ft_bzero(&metrics, sizeof(metrics));
-		run_algo(&stack_a, strategy, &metrics);
-		print_bench(metrics, strategy, disorder);
-	}
-	else
-		run_algo(&stack_a, strategy, NULL);
+	process(stack_a, strategy, is_bench);
 	ft_lstclear(&stack_a, free);
 	return (0);
 }

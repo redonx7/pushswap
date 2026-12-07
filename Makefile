@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
+#    By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/07 18:14:06 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/07 18:31:27 by calbin           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ PRINTF	= $(PRINTF_DIR)/libftprintf.a
 
 NAME = push_swap
 HEADER = push_swap.h
-CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR) -I$(PRINTF_DIR)
+CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR) -I./$(PRINTF_DIR)
 CC = cc
 SRCS =	main.c \
 		parse.c \
@@ -46,7 +46,7 @@ $(PRINTF):
 	$(MAKE) -C $(PRINTF_DIR)
 
 $(NAME): $(LIBFT) $(PRINTF) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lft -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lftprintf -o $(NAME)
 
 %.o: %.c $(HEADER) Makefile
 	$(CC) $(CFLAGS) -I. -I$(LIBFT_DIR) -c $< -o $@
