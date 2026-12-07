@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 18:29:41 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 19:23:07 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@ static int	init_stack(int argc, char **argv, t_list **a, int i)
 	return (has_duplicates(*a));
 }
 
-static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics, double disorder)
+static void	run_algo(t_list **stack_a,
+	t_strategy strategy, t_metrics *metrics, double disorder)
 {
 	if (strategy == STRATEGY_SIMPLE)
 		algo_simple(stack_a, metrics);
@@ -45,7 +46,8 @@ static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics, 
 	}
 }
 
-static int	parse_flags(int argc, char **argv, int *is_bench, t_strategy *strategy)
+static int	parse_flags(int argc, char **argv,
+	int *is_bench, t_strategy *strategy)
 {
 	int	i;
 
@@ -63,9 +65,10 @@ static int	parse_flags(int argc, char **argv, int *is_bench, t_strategy *strateg
 		else if (ft_strncmp(argv[i], "--adaptive", 11) == 0)
 		{
 			i++;
-			continue;
+			continue ;
 		}
-		else break;
+		else
+			break ;
 		i++;
 	}
 	return (i);

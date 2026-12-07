@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:30 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 16:22:26 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:21:09 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,7 @@ void	algo_complex(t_list **stack, t_metrics *metrics)
 	t_list	*b;
 	int		n;
 
-	if (!stack || !*stack || !(*stack)->next)
-		return ;
-	if (compute_disorder(*stack) == 0)
+	if (!stack || !*stack || !(*stack)->next || compute_disorder(*stack) == 0)
 		return ;
 	assign_ranks(*stack);
 	b = NULL;
@@ -29,14 +27,13 @@ void	algo_complex(t_list **stack, t_metrics *metrics)
 	bit = 0;
 	while (((n - 1) >> bit) > 0)
 	{
-		i = 0;
-		while (i < n)
+		i = -1;
+		while (++i < n)
 		{
 			if (((*stack)->rank >> bit) & 1)
 				ra(stack, metrics);
 			else
 				pb(stack, &b, metrics);
-			i++;
 		}
 		while (b)
 			pa(stack, &b, metrics);
