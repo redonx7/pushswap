@@ -6,7 +6,7 @@
 #    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/07 21:30:31 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/07 23:36:45 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,11 +41,12 @@ SRCS		= main.c \
 OBJS		= $(SRCS:.c=.o)
 
 BONUS_SRCS	= checker_main_bonus.c \
-			checker_bonus.c \
 			parse.c \
 			ft_atol.c \
 			swap.c \
 			push.c \
+			disorder.c \
+			get_next_line_bonus.c \
 			rotate.c
 BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
 

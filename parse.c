@@ -3,16 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:53:38 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/06 00:38:16 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 23:33:46 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <limits.h>
 #include <stdlib.h>
+
+int	init_stack(int argc, char **argv, t_list **a, int i)
+{
+	while (i < argc)
+	{
+		if (add_number(a, argv[i]))
+			return (1);
+		i++;
+	}
+	return (has_duplicates(*a));
+}
 
 static int	is_number(const char *s)
 {

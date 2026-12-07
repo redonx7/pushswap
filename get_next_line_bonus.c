@@ -6,47 +6,42 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 21:47:27 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/02 16:36:13 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 23:26:38 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include "libft.h"
 
 #define FREE_S2 1
 #define NFREE_S2 0
 
-size_t	ft_strlen(const char *str)
+static char	*gnl_strjoin(const char *s1, const char *s2, int free_s2)
 {
-	size_t	i;
+	char	*str;
 
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
-static char	*ft_strchr(const char *str, int c)
-{
-	char	ch;
-	int		i;
-	char	*cha;
-
-	if (!str)
-		return (NULL);
-	ch = (char)c;
-	cha = (char *)str;
-	i = 0;
-	while (str[i])
+	if (!s1 && !s2)
+		return (ft_strdup(""));
+	if (s1 == 0)
+		str = (ft_strdup(s2));
+	else if (!s2)
+		str = (ft_strdup(s1));
+	else
 	{
-		if (str[i] == ch)
-			return (&cha[i]);
-		i++;
+		str = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2)) + 1);
+		if (str)
+		{
+			ft_strlcpy(str, s1, ft_strlen(s1) + 1);
+			ft_strlcpy(str + ft_strlen(s1), s2, ft_strlen(s2) + 1);
+		}
 	}
-	if (str[i] == ch)
-		return (&cha[i]);
-	return (0);
+	if (s1)
+		free((char *)s1);
+	if (s2 && free_s2)
+		free((char *)s2);
+	return (str);
 }
 
 static char	*check_read(char *line, char *buffer, ssize_t count)
@@ -72,14 +67,14 @@ static char	*get_line(char *line, char *buffer)
 	if (ft_strchr(buffer, '\n') != 0)
 	{
 		i = ft_strlen(buffer) - ft_strlen(ft_strchr(buffer, '\n'));
-		line = ft_strjoin(line, ft_substr(buffer, 0, i + 1), FREE_S2);
+		line = gnl_strjoin(line, ft_substr(buffer, 0, i + 1), FREE_S2);
 		if (!line)
 			return (0);
 		ft_memmove(buffer, buffer + i + 1, ft_strlen(buffer + i + 1) + 1);
 	}
 	else
 	{
-		line = ft_strjoin(line, buffer, NFREE_S2);
+		line = gnl_strjoin(line, buffer, NFREE_S2);
 		if (!line)
 			return (0);
 		buffer[0] = '\0';

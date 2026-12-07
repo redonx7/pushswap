@@ -6,23 +6,12 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 20:24:49 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 23:33:37 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
-
-static int	init_stack(int argc, char **argv, t_list **a, int i)
-{
-	while (i < argc)
-	{
-		if (add_number(a, argv[i]))
-			return (1);
-		i++;
-	}
-	return (has_duplicates(*a));
-}
 
 static void	run_algo(t_list **stack_a,
 	t_strategy strategy, t_metrics *metrics, double disorder)
