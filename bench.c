@@ -6,11 +6,24 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 17:34:13 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:04:53 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	print_strategy(t_strategy s)
+{
+	ft_printf("[bench] strategy: ");
+	if (s == STRATEGY_ADAPTIVE)
+		ft_printf("Adaptive / O(n√n)");
+	else if (s == STRATEGY_SIMPLE)
+		ft_printf("Simple / O(n2)");
+	else if (s == STRATEGY_MEDIUM)
+		ft_printf("Medium / O(n√n)");
+	else if (s ==STRATEGY_COMPLEX)
+		ft_printf("Complex / O(nlogn");
+}
 
 void	print_bench(t_metrics *m, t_strategy s, double disorder)
 {
@@ -20,9 +33,9 @@ void	print_bench(t_metrics *m, t_strategy s, double disorder)
 			+ m->sa + m->sb + m->ss;
 	ft_printf("%d\n", "disrder");
 	ft_printf("%d\n", "strategy");
-	ft_printf("%d\n", total);
-	ft_printf("sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+	ft_printf("[bench] total_ops: %d\n", total);
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		m->sa, m->sb, m->ss, m->pa, m->pb);
-	ft_printf("ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+	ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
 		m->ra, m->rb, m->rr, m->rra, m->rrb, m->rrr);
 }

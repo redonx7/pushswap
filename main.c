@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 17:15:22 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 17:36:25 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,10 @@ static int	parse_flags(int argc, char **argv, int *is_bench, t_strategy *strateg
 		else if (ft_strncmp(argv[i], "--complex", 10) == 0)
 			*strategy = STRATEGY_COMPLEX;
 		else if (ft_strncmp(argv[i], "--adaptive", 11) == 0)
+		{
+			i++;
 			continue;
+		}
 		else break;
 		i++;
 	}
