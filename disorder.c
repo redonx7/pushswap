@@ -6,13 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:43:35 by calbin            #+#    #+#             */
-/*   Updated: 2026/12/05 19:56:25 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:25:54 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	compute_disorder(t_list *stack)
+double	compute_disorder(t_list *stack)
 {
 	int		mistakes;
 	int		total_pairs;
@@ -32,5 +32,5 @@ float	compute_disorder(t_list *stack)
 		}
 		stack = stack->next;
 	}
-	return ((float)mistakes / total_pairs);
+	return ((double)mistakes / total_pairs);
 }

@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 15:38:01 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:27:13 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	init_stack(int argc, char **argv, t_list **a, int i)
 
 static void	run_algo(t_list **stack_a, t_strategy strategy, t_metrics *metrics)
 {
-	float	disorder;
+	double	disorder;
 
 	if (strategy == STRATEGY_SIMPLE)
 		algo_simple(stack_a, metrics);

@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 16:00:32 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:26:18 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef struct s_metrics
 	int	rrr;
 }	t_metrics;
 
-float	compute_disorder(t_list *stack);
+double	compute_disorder(t_list *stack);
 long	ft_atol(const char *str);
 void	swap_list(t_list **stack);
 void	ft_push(t_list **f_stack, t_list **s_stack);

@@ -6,7 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 16:01:37 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:25:36 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+void	print_bench(t_metrics *m, t_strategy s, double disorder)
+{
+	
+}
