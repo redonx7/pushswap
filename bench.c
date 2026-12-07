@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 18:04:53 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:05:32 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	print_strategy(t_strategy s)
 	else if (s == STRATEGY_MEDIUM)
 		ft_printf("Medium / O(n√n)");
 	else if (s ==STRATEGY_COMPLEX)
-		ft_printf("Complex / O(nlogn");
+		ft_printf("Complex / O(nlogn)");
 }
 
 void	print_bench(t_metrics *m, t_strategy s, double disorder)
