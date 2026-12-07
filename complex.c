@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:30 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/06 00:54:19 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 15:41:35 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@ void	algo_complex(t_list **stack, t_metrics *metrics)
 	t_list	*b;
 	int		n;
 
+	if (!stack || !*stack || !(*stack)->next)
+		return ;
+	if (compute_disorder(*stack) == 0)
+		return ;
 	assign_ranks(*stack);
 	b = NULL;
 	n = ft_lstsize(*stack);

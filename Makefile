@@ -3,19 +3,21 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+         #
+#    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/05 23:21:42 by calbin           ###   ########.fr        #
+#    Updated: 2026/12/07 16:00:03 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
+PRINTF_DIR	= ft_printf
+PRINTF	= $(PRINTF_DIR)/libftprintf.a
 
 NAME = push_swap
 HEADER = push_swap.h
-CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR)
+CFLAGS = -Wall -Wextra -Werror -I./$(LIBFT_DIR) -I$(PRINTF_DIR)
 CC = cc
 SRCS =	main.c \
 		parse.c \
@@ -39,18 +41,23 @@ all: $(NAME)
 $(LIBFT):
 	make -C $(LIBFT_DIR)
 
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -o $(NAME)
+$(PRINTF):
+	$(MAKE) -C $(PRINTF_DIR)
+
+$(NAME): $(LIBFT) $(PRINTF) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lft -o $(NAME)
 
 %.o: %.c $(HEADER) Makefile
 	$(CC) $(CFLAGS) -I. -I$(LIBFT_DIR) -c $< -o $@
 
 clean:
 	make -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(PRINTF_DIR) clean
 	rm -f $(OBJS)
 
 fclean: clean
 	make -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(PRINTF_DIR) fclean
 	rm -f $(NAME)
 
 re: fclean all

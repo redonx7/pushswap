@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/06 01:07:50 by calbin           ###   ########.fr       */
+/*   Updated: 2026/12/07 15:38:01 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <stdio.h>
-
-static void	print_stack(t_list *stack)
-{
-	printf("[");
-	while (stack)
-	{
-		printf("%d", *(int *)stack->content);
-		if (stack->next)
-			printf(", ");
-		stack = stack->next;
-	}
-	printf("]\n");
-}
 
 static int	init_stack(int argc, char **argv, t_list **a, int i)
 {
@@ -110,7 +96,6 @@ int	main(int argc, char **argv)
 	}
 	else
 		run_algo(&stack_a, strategy, NULL);
-	print_stack(stack_a);
 	ft_lstclear(&stack_a, free);
 	return (0);
 }
