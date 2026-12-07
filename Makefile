@@ -6,7 +6,7 @@
 #    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/07 16:00:03 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/07 18:14:06 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,7 @@ SRCS =	main.c \
 		op_push_swap.c \
 		op_rotate.c \
 		op_reverse.c \
+		bench.c \
 		rank.c
 OBJS = $(SRCS:.c=.o)
 

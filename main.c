@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 17:36:25 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:17:53 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,7 @@ int	main(int argc, char **argv)
 	{
 		ft_bzero(&metrics, sizeof(metrics));
 		run_algo(&stack_a, strategy, &metrics);
+		print_bench(metrics, strategy, disorder);
 	}
 	else
 		run_algo(&stack_a, strategy, NULL);
