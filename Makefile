@@ -6,21 +6,19 @@
 #    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 17:47:10 by calbin            #+#    #+#              #
-#    Updated: 2026/12/07 23:36:45 by rbennace         ###   ########.fr        #
+#    Updated: 2026/12/08 23:06:12 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
-PRINTF_DIR	= ft_printf
-PRINTF		= $(PRINTF_DIR)/libftprintf.a
 
 NAME		= push_swap
 BONUS_NAME	= checker
-HEADER		= push_swap.h
+HEADER		= push_swap.h get_next_line_bonus.h
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR)
-LIBS		= -L$(LIBFT_DIR) -lft -L$(PRINTF_DIR) -lftprintf
+CFLAGS		= -Wall -Wextra -Werror -I. -I$(LIBFT_DIR)
+LIBS		= -L$(LIBFT_DIR) -lft
 
 SRCS		= main.c \
 			parse.c \
@@ -55,13 +53,12 @@ all: $(NAME)
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-$(PRINTF):
-	$(MAKE) -C $(PRINTF_DIR)
-
-$(NAME): $(LIBFT) $(PRINTF) $(OBJS)
+$(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
 
-bonus: $(LIBFT) $(PRINTF) $(BONUS_OBJS)
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(LIBFT) $(BONUS_OBJS)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBS) -o $(BONUS_NAME)
 
 %.o: %.c $(HEADER) Makefile
@@ -69,12 +66,10 @@ bonus: $(LIBFT) $(PRINTF) $(BONUS_OBJS)
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(PRINTF_DIR) clean
 	rm -f $(OBJS) $(BONUS_OBJS)
 
 fclean: clean
 	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(PRINTF_DIR) fclean
 	rm -f $(NAME) $(BONUS_NAME)
 
 re: fclean all

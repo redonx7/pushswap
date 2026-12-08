@@ -6,7 +6,19 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 23:19:18 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:07:34 by rbennace         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
+/*   Updated: 2026/12/08 22:30:31 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +26,13 @@
 # define PUSH_SWAP_H
 
 # include "libft.h"
-# include "ft_printf.h"
 
 typedef enum e_strategy
 {
 	STRATEGY_ADAPTIVE = 0,
-	STRATEGY_SIMPLE = 1,
-	STRATEGY_MEDIUM = 2,
-	STRATEGY_COMPLEX = 3,
+	STRATEGY_SIMPLE,
+	STRATEGY_MEDIUM,
+	STRATEGY_COMPLEX,
 }	t_strategy;
 
 typedef struct s_metrics
