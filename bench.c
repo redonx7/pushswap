@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:06:43 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:42:49 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,7 @@ void	print_bench(t_metrics *m, t_strategy s, double disorder)
 {
 	int	total;
 
-	total = m->pa + m->pb + m->ra + m->rb + m->rr + m->rra + m->rrb + m->rrr
-		+ m->sa + m->sb + m->ss;
+	total = total_ops(m);
 	print_disorder(disorder);
 	print_strategy(s, disorder);
 	put_field("[bench] total_ops: ", total, '\n');

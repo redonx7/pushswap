@@ -6,12 +6,18 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:21:14 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:04:49 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:44:51 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
+
+int	total_ops(t_metrics *m)
+{
+	return (m->pa + m->pb + m->ra + m->rb + m->rr + m->rra + m->rrb + m->rrr
+		+ m->sa + m->sb + m->ss);
+}
 
 static void	run_algo(t_list **stack_a,
 	t_strategy strategy, t_metrics *metrics, double disorder)

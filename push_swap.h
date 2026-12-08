@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:50:56 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:15:56 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/08 23:45:47 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,6 @@ void	algo_medium(t_list **stack_a, t_metrics *metrics);
 void	algo_complex(t_list **stack, t_metrics *metrics);
 void	print_bench(t_metrics *m, t_strategy s, double disorder);
 int		init_stack(int argc, char **argv, t_list **a, int i);
+int		total_ops(t_metrics *m);
 
 #endif
