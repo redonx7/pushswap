@@ -143,4 +143,4 @@ pile donnée en argument et affiche :
 - Des étudiants de mon campus.
 - DeepL Traducteur. (https://www.deepl.com/fr/translator)
 
-**Utilisation de l'IA** : l'IA a été utilisé pour structurer ce README, expliquer les algorithmes (radix, fenêtre glissante) et préparer les tests.
+**Utilisation de l'IA** : L'IA a été utilisé pour structurer ce README, expliquer les algorithmes (radix, fenêtre glissante) et préparer les tests.
