@@ -1,4 +1,4 @@
-*Ce projet a été réalisé dans le cadre du cursus 42 par rbennace, calbin.*
+*This project has been created as part of the 42 curriculum by rbennace, calbin.*
 
 # push_swap
 
