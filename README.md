@@ -134,7 +134,7 @@ pile donnée en argument et affiche :
 | `checker_main_bonus.c`, `get_next_line_bonus.c` | bonus checker               |
 | `libft/`                       | bibliothèque libft                           |
 
-## Ressources
+## Resources
 
 - Sujet du projet push_swap (42).
 - Documentation sur le tri par sélection, le tri radix et le calcul
