@@ -6,13 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:01:35 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:42:49 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:22:14 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	put_field(char *name, int n, char end)
+void	put_field(char *name, int n, char end)
 {
 	ft_putstr_fd(name, 2);
 	ft_putnbr_fd(n, 2);
@@ -56,23 +56,23 @@ static void	print_strategy(t_strategy s, double d)
 	ft_putstr_fd(cx, 2);
 }
 
-void	print_bench(t_metrics *m, t_strategy s, double disorder)
+void	print_bench(t_data *data, double disorder)
 {
 	int	total;
 
-	total = total_ops(m);
+	total = total_ops(data->metrics);
 	print_disorder(disorder);
-	print_strategy(s, disorder);
+	print_strategy(data->strategy, disorder);
 	put_field("[bench] total_ops: ", total, '\n');
-	put_field("[bench] sa: ", m->sa, ' ');
-	put_field("sb: ", m->sb, ' ');
-	put_field("ss: ", m->ss, ' ');
-	put_field("pa: ", m->pa, ' ');
-	put_field("pb: ", m->pb, '\n');
-	put_field("[bench] ra: ", m->ra, ' ');
-	put_field("rb: ", m->rb, ' ');
-	put_field("rr: ", m->rr, ' ');
-	put_field("rra: ", m->rra, ' ');
-	put_field("rrb: ", m->rrb, ' ');
-	put_field("rrr: ", m->rrr, '\n');
+	put_field("[bench] sa: ", data->metrics->sa, ' ');
+	put_field("sb: ", data->metrics->sb, ' ');
+	put_field("ss: ", data->metrics->ss, ' ');
+	put_field("pa: ", data->metrics->pa, ' ');
+	put_field("pb: ", data->metrics->pb, '\n');
+	put_field("[bench] ra: ", data->metrics->ra, ' ');
+	put_field("rb: ", data->metrics->rb, ' ');
+	put_field("rr: ", data->metrics->rr, ' ');
+	put_field("rra: ", data->metrics->rra, ' ');
+	put_field("rrb: ", data->metrics->rrb, ' ');
+	put_field("rrr: ", data->metrics->rrr, '\n');
 }

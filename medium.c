@@ -6,13 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:34 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:13:13 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:21:14 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	push_range(t_list **a, t_list **b, int range, t_metrics *metrics)
+static void	push_range(t_list **a, t_list **b, int range, t_data *data)
 {
 	int	pushed;
 	int	rank;
@@ -23,17 +23,17 @@ static void	push_range(t_list **a, t_list **b, int range, t_metrics *metrics)
 		rank = (*a)->rank;
 		if (rank <= pushed + range)
 		{
-			pb(a, b, metrics);
+			pb(a, b, data);
 			if (rank <= pushed)
-				rb(b, metrics);
+				rb(b, data);
 			pushed++;
 		}
 		else
-			ra(a, metrics);
+			ra(a, data);
 	}
 }
 
-static void	rotate_to_top(t_list **b, int pos, t_metrics *metrics)
+static void	rotate_to_top(t_list **b, int pos, t_data *data)
 {
 	int	size;
 
@@ -42,7 +42,7 @@ static void	rotate_to_top(t_list **b, int pos, t_metrics *metrics)
 	{
 		while (pos > 0)
 		{
-			rb(b, metrics);
+			rb(b, data);
 			pos--;
 		}
 	}
@@ -50,22 +50,22 @@ static void	rotate_to_top(t_list **b, int pos, t_metrics *metrics)
 	{
 		while (pos < size)
 		{
-			rrb(b, metrics);
+			rrb(b, data);
 			pos++;
 		}
 	}
 }
 
-static void	pull_back(t_list **a, t_list **b, t_metrics *metrics)
+static void	pull_back(t_list **a, t_list **b, t_data *data)
 {
 	while (*b)
 	{
-		rotate_to_top(b, find_pos(*b, ft_lstsize(*b) - 1), metrics);
-		pa(a, b, metrics);
+		rotate_to_top(b, find_pos(*b, ft_lstsize(*b) - 1), data);
+		pa(a, b, data);
 	}
 }
 
-void	algo_medium(t_list **stack_a, t_metrics *metrics)
+void	algo_medium(t_list **stack_a, t_data *data)
 {
 	t_list	*stack_b;
 
@@ -75,6 +75,6 @@ void	algo_medium(t_list **stack_a, t_metrics *metrics)
 		return ;
 	assign_ranks(*stack_a);
 	stack_b = NULL;
-	push_range(stack_a, &stack_b, size_range(ft_lstsize(*stack_a)), metrics);
-	pull_back(stack_a, &stack_b, metrics);
+	push_range(stack_a, &stack_b, size_range(ft_lstsize(*stack_a)), data);
+	pull_back(stack_a, &stack_b, data);
 }

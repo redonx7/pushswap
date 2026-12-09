@@ -6,33 +6,36 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:53:23 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:06:51 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:20:46 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rra(t_list **a, t_metrics *metrics)
+void	rra(t_list **a, t_data *data)
 {
 	reverse_rotone(a);
-	if (metrics)
-		metrics->rra++;
-	ft_putendl_fd("rra", 1);
+	if (data->metrics)
+		data->metrics->rra++;
+	if (data->is_print)
+		ft_putendl_fd("rra", 1);
 }
 
-void	rrb(t_list **b, t_metrics *metrics)
+void	rrb(t_list **b, t_data *data)
 {
 	reverse_rotone(b);
-	if (metrics)
-		metrics->rrb++;
-	ft_putendl_fd("rrb", 1);
+	if (data->metrics)
+		data->metrics->rrb++;
+	if (data->is_print)
+		ft_putendl_fd("rrb", 1);
 }
 
-void	rrr(t_list **a, t_list **b, t_metrics *metrics)
+void	rrr(t_list **a, t_list **b, t_data *data)
 {
 	reverse_rotone(a);
 	reverse_rotone(b);
-	if (metrics)
-		metrics->rrr++;
-	ft_putendl_fd("rrr", 1);
+	if (data->metrics)
+		data->metrics->rrr++;
+	if (data->is_print)
+		ft_putendl_fd("rrr", 1);
 }

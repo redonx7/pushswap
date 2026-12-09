@@ -6,13 +6,13 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:58:30 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/08 23:14:24 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:21:42 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	algo_complex(t_list **stack, t_metrics *metrics)
+void	algo_complex(t_list **stack, t_data *data)
 {
 	int		bit;
 	int		i;
@@ -31,12 +31,12 @@ void	algo_complex(t_list **stack, t_metrics *metrics)
 		while (++i < n)
 		{
 			if (((*stack)->rank >> bit) & 1)
-				ra(stack, metrics);
+				ra(stack, data);
 			else
-				pb(stack, &b, metrics);
+				pb(stack, &b, data);
 		}
 		while (b)
-			pa(stack, &b, metrics);
+			pa(stack, &b, data);
 		bit++;
 	}
 }
