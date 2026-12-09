@@ -6,3 +6,5 @@ push_swap
 .gitignore
 main_rbennace.c
 checker_*
+t.c
+t
