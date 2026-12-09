@@ -144,3 +144,32 @@ pile donnée en argument et affiche :
 - DeepL Traducteur. (https://www.deepl.com/fr/translator)
 
 **Utilisation de l'IA** : L'IA a été utilisé pour structurer ce README, expliquer les algorithmes (radix, fenêtre glissante) et préparer les tests.
+
+## Contributions
+
+Le projet a été réalisé à deux, par rbennace et calbin. Chacun de nous comprend
+et peut expliquer l'ensemble du code. La répartition ci-dessous suit les
+en-têtes des fichiers.
+
+### rbennace
+- Lecture et validation des arguments : `parse.c`, `main.c` (options et flux
+  principal)
+- Algorithmes : `simple.c`, `medium.c`, `medium_utils.c`
+- Opérations et primitives : `push.c`, `rotate.c`, `op_push_swap.c`,
+  `op_rotate.c`, `op_reverse.c`
+- Bonus `checker` : `checker_main_bonus.c`, `get_next_line_bonus.c` et `.h`
+- Reprises et mises à jour de `Makefile`, `disorder.c`, `ft_atol.c` et `swap.c`
+
+### calbin
+- Création de `Makefile`, `disorder.c` (métrique de désordre), `ft_atol.c` et
+  `swap.c`
+- Attribution des rangs : `rank.c`
+- En-tête principal `push_swap.h`
+- Algorithmes : `complex.c`
+- Mode `--bench` `--count` : `bench.c, main.c
+
+### Travail commun
+- Choix des seuils de désordre et de la stratégie adaptative
+- Tests, relectures croisées et corrections
+- Rédaction du README
+- L'ensemble du code a été relu et corrigé par rbennace et calbin
