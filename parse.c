@@ -3,27 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: calbin <calbin@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:53:38 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 23:33:46 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:49:54 by calbin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <limits.h>
 #include <stdlib.h>
-
-int	init_stack(int argc, char **argv, t_list **a, int i)
-{
-	while (i < argc)
-	{
-		if (add_number(a, argv[i]))
-			return (1);
-		i++;
-	}
-	return (has_duplicates(*a));
-}
 
 static int	is_number(const char *s)
 {
@@ -43,7 +32,7 @@ static int	is_number(const char *s)
 	return (1);
 }
 
-int	add_number(t_list **stack, char *s)
+static int	add_number(t_list **stack, char *s)
 {
 	long	val;
 	int		*num;
@@ -68,7 +57,7 @@ int	add_number(t_list **stack, char *s)
 	return (0);
 }
 
-int	has_duplicates(t_list *stack)
+static int	has_duplicates(t_list *stack)
 {
 	t_list	*curr;
 
@@ -84,4 +73,15 @@ int	has_duplicates(t_list *stack)
 		stack = stack->next;
 	}
 	return (0);
+}
+
+int	init_stack(int argc, char **argv, t_list **a, int i)
+{
+	while (i < argc)
+	{
+		if (add_number(a, argv[i]))
+			return (1);
+		i++;
+	}
+	return (has_duplicates(*a));
 }
