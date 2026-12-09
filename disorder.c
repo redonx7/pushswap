@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:43:35 by calbin            #+#    #+#             */
-/*   Updated: 2026/12/09 21:42:54 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:48:01 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 double	compute_disorder(t_list *stack)
 {
-	long	mistakes;
-	long	total_pairs;
+	long long	mistakes;
+	long long	total_pairs;
 	t_list		*curr;
 
 	if (!stack || !stack->next)
