@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:03:29 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/07 20:25:09 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:08:55 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,11 @@ int	find_pos(t_list *stack, int rank)
 
 int	size_range(int n)
 {
-	int	root;
+	long	root;
 
 	root = 1;
 	while (root * root < n)
 		root++;
-	return (root * 4 / 3);
+	return ((int)(root * 4 / 3));
 }
+
