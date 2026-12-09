@@ -166,7 +166,7 @@ en-têtes des fichiers.
 - Attribution des rangs : `rank.c`
 - En-tête principal `push_swap.h`
 - Algorithmes : `complex.c`
-- Mode `--bench` `--count` : `bench.c, main.c
+- Mode `--bench` `--count` : bench.c, main.c
 
 ### Travail commun
 - Choix des seuils de désordre et de la stratégie adaptative
