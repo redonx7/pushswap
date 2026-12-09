@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:03:29 by rbennace          #+#    #+#             */
-/*   Updated: 2026/12/09 22:08:55 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/12/09 22:32:14 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,3 @@ int	size_range(int n)
 		root++;
 	return ((int)(root * 4 / 3));
 }
-
